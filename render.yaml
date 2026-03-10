@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: supabase-ai-assistant
+    env: node
+    buildCommand: npm install
+    startCommand: node src/server.js
+    envVars:
+      - key: SUPABASE_URL
+        value: https://db.hmgduddpvdtatxmxahjt.supabase.co
+      - key: SUPABASE_API_KEY
+        fromSecret: supabase-api-key
+      - key: OPENROUTER_API_KEY
+        fromSecret: openrouter-api-key
+      - key: OPENROUTER_MODEL
+        value: openrouter/auto
+      - key: NODE_ENV
+        value: production
+    plan: free
